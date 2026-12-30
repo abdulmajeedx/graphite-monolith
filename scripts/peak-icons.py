@@ -102,8 +102,7 @@ for size in ("16x16", "32x32", "48x48", "64x64"):
 def svg(body): return f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">{body}</svg>'
 CUSTOM = {
     # رمز القمة: زر القائمة
-    "graphite-peak": svg('<path d="M3.5 20 9 9.2 11 8 14 3l3.2 10.2L18 14l2.5 6Z" fill="none" stroke="#e8e8e6" stroke-width="1.7" stroke-linejoin="round"/>'
-                         f'<path d="m8 12.4 4.6-3 3 8.2" fill="none" stroke="#8b9098" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "graphite-peak": svg('<path fill="#e8e8e6" d="M13 2 2 21h8.2l3.6-9.2Z"/><path fill="#8b9098" d="m14.6 4.2 7.4 16.8H12l3.4-8.8Z"/>'),
     "org.xfce.panel.showdesktop": svg(f'<rect x="4.8" y="6.3" width="14.4" height="11.4" rx="1.6" fill="none" stroke="{GLYPH}" stroke-width="1.5"/><path d="M8.5 14.8h7" stroke="{GLYPH}" stroke-width="1.5" stroke-linecap="round"/>'),
     "clipman": svg(f'<path fill="{GLYPH}" fill-rule="evenodd" d="M9 3.5h6v1.7h2.4A1.6 1.6 0 0 1 19 6.8v12.1a1.6 1.6 0 0 1-1.6 1.6H6.6A1.6 1.6 0 0 1 5 18.9V6.8a1.6 1.6 0 0 1 1.6-1.6H9Zm-.8 6.2v1.5h7.6V9.7Zm0 3.6v1.5h5.2v-1.5Z"/>'),
 }
