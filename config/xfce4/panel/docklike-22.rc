@@ -1,0 +1,10 @@
+[user]
+noListForSingleWindow=true
+showPreviews=true
+onlyDisplayVisible=true
+indicatorColorFromTheme=false
+indicatorColor=rgb(224,160,58)
+inactiveColor=rgb(139,144,152)
+indicatorStyle=0
+inactiveIndicatorStyle=1
+pinned=xfce4-terminal;thunar;

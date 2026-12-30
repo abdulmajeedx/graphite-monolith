@@ -1,0 +1,26 @@
+xfce4-panel
+xfce4-session
+xfce4-settings
+xfce4-terminal
+xfce4-notifyd
+xfce4-screensaver
+xfce4-whiskermenu-plugin
+xfce4-docklike-plugin
+xfce4-cpugraph-plugin
+xfce4-clipman-plugin
+xfce4-pulseaudio-plugin
+xfce4-xkb-plugin
+xfdesktop
+xfwm4
+thunar
+conky
+adw-gtk-theme
+papirus-icon-theme
+capitaine-cursors
+imagemagick
+qt6ct
+# خطوط حرة (OFL)
+noto-fonts
+ttf-cascadia-code
+# عدد التحديثات في الويدجت
+pacman-contrib

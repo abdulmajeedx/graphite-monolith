@@ -1,0 +1,55 @@
+# Graphite Monolith — القمة. القائمة يمين الكتلة، في موضع بطاقة الدخول نفسه.
+# الخطوط تُحمَّل تلقائياً من مجلّد السمة عبر 00_header
+
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+title-text: ""
+message-color: "#E8E8E6"
+message-bg-color: "#16191D"
+
+terminal-font: "PeakMono Regular 14"
+terminal-left: "6%"
+terminal-top: "8%"
+terminal-width: "88%"
+terminal-height: "80%"
+terminal-border: "0"
+
++ boot_menu {
+    left                     = 69%
+    top                      = 40%
+    width                    = 28%
+    height                   = 22%
+    item_font                = "PeakUI Regular 16"
+    selected_item_font       = "PeakBold Regular 16"
+    item_color               = "#8B9098"
+    selected_item_color      = "#E8E8E6"
+    item_height              = 34
+    item_spacing             = 8
+    item_padding             = 10
+    selected_item_pixmap_style = "select_*.png"
+    item_icon_space          = 0
+    scrollbar                = false
+}
+
+# شريط المهلة — يختفي بمجرّد لمس أي مفتاح
++ progress_bar {
+    id         = "__timeout__"
+    left       = 69%
+    top        = 64%
+    width      = 28%
+    height     = 3
+    show_text  = false
+    fg_color   = "#E0A03A"
+    bg_color   = "#2D3035"
+    border_color = "#2D3035"
+}
+
++ label {
+    left  = 69%
+    top   = 67%
+    width = 28%
+    align = "left"
+    color = "#8B9098"
+    font  = "PeakSmall Regular 14"
+    text  = "Up/Down  move     Enter  boot     e  edit"
+}

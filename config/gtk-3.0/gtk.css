@@ -1,0 +1,275 @@
+/* ============================================================
+   Graphite Monolith — GTK3
+   سبيكة واحدة، مصدر ضوء واحد.
+   العنبر #E0A03A محجوز حصريًا لما يحمل تركيز المستخدم.
+   يُحمَّل فوق adw-gtk3-dark ويعيد تعريف ألوانه فقط.
+   ============================================================ */
+
+@define-color gm_base    #101417;   /* قاعدة النافذة وسطح المكتب */
+@define-color gm_surface #16191D;   /* شريط العنوان، اللوحة، القوائم */
+@define-color gm_raised  #1E2126;   /* بطاقات، تمرير المؤشر */
+@define-color gm_sunken  #0B0D10;   /* حقول النص والقوائم العميقة */
+@define-color gm_line    #2D3035;   /* حدود */
+@define-color gm_text    #E8E8E6;
+@define-color gm_dim     #8B9098;
+@define-color gm_accent  #E0A03A;
+
+/* ---------- الأسطح ---------- */
+@define-color theme_bg_color              @gm_base;
+@define-color window_bg_color             @gm_base;
+@define-color dialog_bg_color             @gm_base;
+@define-color theme_unfocused_bg_color    @gm_base;
+@define-color theme_base_color            @gm_sunken;
+@define-color view_bg_color               @gm_sunken;
+@define-color content_view_bg             @gm_sunken;
+@define-color text_view_bg                @gm_sunken;
+@define-color theme_unfocused_base_color  @gm_sunken;
+@define-color headerbar_bg_color          @gm_surface;
+@define-color headerbar_backdrop_color    @gm_base;
+@define-color headerbar_border_color      @gm_line;
+@define-color popover_bg_color            @gm_surface;
+@define-color card_bg_color               @gm_raised;
+@define-color sidebar_bg_color            @gm_surface;
+@define-color sidebar_backdrop_color      @gm_base;
+@define-color sidebar_border_color        @gm_line;
+@define-color thumbnail_bg_color          @gm_raised;
+@define-color panel_bg_color              @gm_surface;
+@define-color insensitive_bg_color        @gm_base;
+@define-color insensitive_base_color      @gm_base;
+
+/* ---------- النص ---------- */
+@define-color theme_fg_color              @gm_text;
+@define-color window_fg_color             @gm_text;
+@define-color dialog_fg_color             @gm_text;
+@define-color theme_text_color            @gm_text;
+@define-color view_fg_color               @gm_text;
+@define-color headerbar_fg_color          @gm_text;
+@define-color popover_fg_color            @gm_text;
+@define-color card_fg_color               @gm_text;
+@define-color sidebar_fg_color            @gm_text;
+@define-color panel_fg_color              @gm_text;
+@define-color thumbnail_fg_color          @gm_text;
+@define-color theme_unfocused_fg_color    @gm_dim;
+@define-color theme_unfocused_text_color  @gm_dim;
+@define-color insensitive_fg_color        @gm_dim;
+@define-color unfocused_insensitive_color @gm_dim;
+
+/* ---------- الحدود والظل ---------- */
+@define-color borders                     @gm_line;
+@define-color unfocused_borders           #1C1F24;
+@define-color shade_color                 rgba(0,0,0,.42);
+@define-color card_shade_color            rgba(0,0,0,.42);
+@define-color headerbar_shade_color       rgba(0,0,0,.42);
+@define-color headerbar_darker_shade_color rgba(0,0,0,.55);
+@define-color popover_shade_color         rgba(0,0,0,.42);
+@define-color sidebar_shade_color         rgba(0,0,0,.42);
+@define-color scrollbar_outline_color     rgba(0,0,0,.55);
+
+/* ---------- العنبر: التركيز وحده ---------- */
+@define-color accent_bg_color             @gm_accent;
+@define-color accent_fg_color             @gm_surface;
+@define-color accent_color                @gm_accent;
+@define-color theme_selected_bg_color     @gm_accent;
+@define-color theme_selected_fg_color     @gm_surface;
+@define-color theme_unfocused_selected_bg_color #3A3B3E;
+@define-color theme_unfocused_selected_fg_color @gm_text;
+@define-color warning_bg_color            @gm_accent;
+@define-color warning_color               @gm_accent;
+@define-color warning_fg_color            @gm_surface;
+
+/* الحالات الدلالية تبقى مقروءة لكن مكتومة داخل نفس العالم */
+@define-color destructive_bg_color #B4564E; @define-color destructive_color #CE7A72;
+@define-color destructive_fg_color @gm_surface;
+@define-color error_bg_color       #B4564E; @define-color error_color       #CE7A72;
+@define-color error_fg_color       @gm_surface;
+@define-color success_bg_color     #6E9463; @define-color success_color     #8BB07F;
+@define-color success_fg_color     @gm_surface;
+
+/* زخارف نوافذ CSD */
+@define-color wm_bg_a @gm_surface;  @define-color wm_bg_b @gm_surface;
+@define-color wm_border @gm_line;   @define-color wm_borders_edge rgba(255,255,255,.04);
+@define-color wm_highlight rgba(255,255,255,.05);
+@define-color wm_shadow rgba(0,0,0,.55);
+@define-color wm_title @gm_text;    @define-color wm_unfocused_title @gm_dim;
+
+/* ============================================================
+   لغة التركيز: العنصر النشط وحده هو المضاء
+   ============================================================ */
+entry:focus-within,
+spinbutton:focus-within,
+textview:focus-within {
+  border-color: @gm_accent;
+  box-shadow: inset 0 0 0 1px @gm_accent;
+}
+
+*:focus-visible {
+  outline-color: @gm_accent;
+  outline-style: solid;
+  outline-width: 1px;
+  outline-offset: -2px;
+}
+
+/* شريط عنوان CSD: خط القمة — ضوء عنبري فوق العنوان وحده، يتلاشى على الجانبين */
+window.background.csd > headerbar:not(:backdrop),
+window.background.csd > .titlebar:not(:backdrop) {
+  background-image: linear-gradient(to right, transparent 34%, @gm_accent 44%, @gm_accent 56%, transparent 66%);
+  background-size: 100% 2px;
+  background-position: top;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+window.background.csd > headerbar:backdrop,
+window.background.csd > .titlebar:backdrop {
+  background-color: @gm_base;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* ============================================================
+   لوحات XFCE
+   ============================================================ */
+#XfcePanelWindow.xfce4-panel {
+  background-color: @gm_surface;
+  border-radius: 0;
+  box-shadow: none;                      /* حافة صفرية: البانل يذوب في الخلفية */
+}
+#XfcePanelWindow button {
+  border-radius: 6px;
+  min-width: 24px;
+  margin: 2px 1px;
+  padding: 0 4px;
+  color: @gm_dim;
+}
+/* الأيقونات الخاملة أخفت من الفعّالة — التدرّج يصنع الترتيب البصري */
+#XfcePanelWindow image { opacity: 0.82; }
+#XfcePanelWindow button:hover image,
+#XfcePanelWindow button:checked image,
+#XfcePanelWindow button:active image { opacity: 1; }
+#XfcePanelWindow button:hover {
+  background-color: @gm_raised;
+  color: @gm_text;
+}
+/* الحالة النشطة: شريط عنبري سفلي فقط — نفس لغة مؤشرات docklike */
+#XfcePanelWindow button:checked {
+  background-color: transparent;
+  border-radius: 0;
+  color: @gm_text;
+  box-shadow: inset 0 -2px 0 0 @gm_accent;
+}
+#XfcePanelWindow separator {
+  background-color: @gm_line;
+  min-width: 1px;
+  margin: 10px 6px;
+}
+#XfcePanelWindow #whiskermenu-button { color: @gm_text; }
+#XfcePanelWindow #whiskermenu-button:hover image { opacity: 1; }
+#XfcePanelWindow .clock-button label { color: @gm_text; }
+#XfcePanelWindow .clock-button { padding: 0 10px; }
+/* زر القائمة وزر سطح المكتب: هامش موحّد عند طرفي الشريط */
+#XfcePanelWindow #whiskermenu-button { padding: 0 8px; margin-left: 4px; margin-right: 6px; }
+#XfcePanelWindow #showdesktop-button { padding: 0 6px; margin-right: 4px; }
+#XfcePanelWindow #showdesktop-button:checked { box-shadow: none; }
+
+/* ---------- docklike: مؤشرات بلون الهوية ---------- */
+@define-color active_indicator_color   @gm_accent;
+@define-color inactive_indicator_color @gm_dim;
+
+/* ============================================================
+   أيقونات سطح المكتب: 48px، واسم أعرض من الأيقونة كي لا ينقطع
+   ============================================================ */
+XfdesktopIconView.view {
+  -XfdesktopIconView-cell-spacing: 2;
+  -XfdesktopIconView-cell-padding: 4;
+  -XfdesktopIconView-cell-text-width-proportion: 2.2;
+}
+XfdesktopIconView.view.label { color: @gm_text; border-radius: 4px; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
+XfdesktopIconView.view.label:selected { background-color: @gm_accent; color: @gm_base; text-shadow: none; }
+
+/* ============================================================
+   قائمة التطبيقات (whiskermenu)
+   ============================================================ */
+#whiskermenu-window,
+#whiskermenu-window .background { background-color: @gm_surface; }
+#whiskermenu-window > frame > border,
+#whiskermenu-window > border { border: 1px solid @gm_line; }
+#whiskermenu-window .view,
+#whiskermenu-window iconview,
+#whiskermenu-window treeview { background-color: @gm_surface; color: @gm_text; }
+#whiskermenu-window .view:hover { background-color: @gm_raised; }
+#whiskermenu-window .view:selected {
+  background-color: @gm_line;
+  color: @gm_text;
+  box-shadow: inset 2px 0 0 0 @gm_accent;
+}
+#whiskermenu-window entry {
+  background-color: @gm_sunken;
+  border: 1px solid @gm_line;
+  border-radius: 6px;
+  min-height: 30px;
+}
+#whiskermenu-window entry:focus { border-color: @gm_accent; box-shadow: none; }
+#whiskermenu-window button {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 6px;
+  color: @gm_dim;
+}
+#whiskermenu-window button:hover { background-color: @gm_raised; color: @gm_text; }
+#whiskermenu-window button:checked { background-color: @gm_line; color: @gm_text; }
+
+/* ============================================================
+   شاشة الدخول والقفل — القمة
+   lightdm-gtk-greeter وxfce4-screensaver يتشاركان أسماء العناصر نفسها.
+   ============================================================ */
+#login_window {
+  background-color: #16191D;
+  background-image: linear-gradient(to right, transparent 24%, #E0A03A 42%, #E0A03A 58%, transparent 76%);
+  background-size: 100% 2px;
+  background-position: top;
+  background-repeat: no-repeat;
+  color: #E8E8E6;
+  border: 1px solid #2D3035;
+  border-radius: 10px;
+  padding: 8px;
+}
+#login_window #content_frame,
+#login_window #buttonbox_frame {
+  background-color: transparent;
+  background-image: none;
+  color: #E8E8E6;
+  border: none;
+  box-shadow: none;
+}
+#login_window #content_frame { padding-bottom: 12px; }
+#login_window #buttonbox_frame { padding-top: 0; }
+#login_window label { color: #E8E8E6; }
+#login_window entry {
+  background-color: #0B0D10;
+  color: #E8E8E6;
+  border: 1px solid #2D3035;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 20px;
+  box-shadow: none;
+}
+#login_window entry:focus {
+  border-color: #E0A03A;
+  box-shadow: inset 0 0 0 1px #E0A03A;
+}
+#login_window button {
+  background-color: #1E2126;
+  background-image: none;
+  color: #E8E8E6;
+  border: 1px solid #2D3035;
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+#login_window button:hover { background-color: #2D3035; }
+#login_window button:active,
+#login_window button:checked { background-color: #E0A03A; color: #101417; }
+#login_window #user_image_border { border: none; border-radius: 999px; box-shadow: 0 0 0 1px #2D3035; }
+#login_window #user_image { border-radius: 999px; padding: 2px; color: #8B9098; }
+#login_window #greeter_infobar,
+#login_window #greeter_infobar label { background-color: transparent; background-image: none; border: none; color: #E0A03A; }

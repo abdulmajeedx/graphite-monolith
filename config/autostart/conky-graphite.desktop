@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Conky (Graphite Monolith)
+Comment=ساعة ومعلومات النظام على سطح المكتب
+Exec=sh -c 'sleep 6; LC_TIME=C exec conky -c $HOME/.config/conky/graphite/conky.conf'
+Terminal=false
+X-GNOME-Autostart-enabled=true

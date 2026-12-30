@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# حفظ إعدادات الثيم والرجوع إليها.
+#   graphite-rollback list             عرض النسخ المحفوظة
+#   graphite-rollback save [اسم]       حفظ الوضع الحالي
+#   graphite-rollback restore <اسم>    استعادة نسخة (يحفظ الوضع الحالي أولاً)
+set -euo pipefail
+ROOT="$HOME/.config"
+PATHS=(.config/gtk-3.0 .config/gtk-4.0 .config/fontconfig .config/conky .config/qt5ct .config/qt6ct
+       .config/xfce4/xfconf .config/xfce4/panel .config/xfce4/terminal .themes/GraphiteMonolith .xprofile)
+
+save() {
+  local dst="$ROOT/graphite-backup-$1" p
+  [ -e "$dst" ] && { echo "النسخة موجودة: $1" >&2; exit 1; }
+  mkdir -p "$dst"
+  for p in "${PATHS[@]}"; do
+    [ -e "$HOME/$p" ] || continue
+    mkdir -p "$dst/$(dirname "$p")"; cp -a "$HOME/$p" "$dst/$p"
+  done
+  echo "حُفظت: $1"
+}
+
+list() { find "$ROOT" -maxdepth 1 -type d -name 'graphite-backup-*' -printf '%f\n' | sed 's/^graphite-backup-//' | sort; }
+
+restore() {
+  local src="$ROOT/graphite-backup-$1" p
+  [ -d "$src" ] || { echo "لا توجد نسخة باسم: $1" >&2; list; exit 1; }
+  save "before-restore-$(date +%Y%m%d-%H%M%S)"
+  xfce4-panel --quit 2>/dev/null || true
+  sleep 1
+  # xfconfd يكتب ما في ذاكرته عند خروجه؛ أوقفه قبل النسخ، وأي نسخة عادت أثناءه تُنهى بلا كتابة
+  pkill -x xfconfd 2>/dev/null || true
+  sleep 1
+  for p in "${PATHS[@]}"; do
+    [ -e "$src/$p" ] || continue
+    rm -rf "${HOME:?}/$p"; mkdir -p "$HOME/$(dirname "$p")"; cp -a "$src/$p" "$HOME/$p"
+  done
+  pkill -9 -x xfconfd 2>/dev/null || true
+  echo "استُعيدت: $1 — سجّل الخروج والدخول الآن لإكمال التطبيق."
+}
+
+case "${1:-}" in
+  list) list ;;
+  save) save "${2:-$(date +%Y%m%d-%H%M%S)}" ;;
+  restore) [ -n "${2:-}" ] || { echo "حدّد اسم النسخة:"; list; exit 1; }; restore "$2" ;;
+  *) sed -n '2,5p' "$0" | sed 's/^# \?//' ;;
+esac

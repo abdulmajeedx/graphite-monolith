@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=GraphiteMonolith-greeter
+Comment=Graphite Monolith login screen
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=GraphiteMonolith-greeter

@@ -1,0 +1,45 @@
+/* Graphite Monolith — إشعارات xfce4-notifyd */
+#XfceNotifyWindow {
+  background-color: #16191D;
+  border: 1px solid #2D3035;
+  border-radius: 6px;
+  padding: 4px 2px;
+  color: #E8E8E6;
+}
+#XfceNotifyWindow label#summary {
+  font-weight: 600;
+  color: #E8E8E6;
+}
+#XfceNotifyWindow label#body { color: #8B9098; }
+#XfceNotifyWindow image { opacity: .9; }
+
+/* الإلحاح الحرج: الشريط العنبري — اللون محجوز لما يطلب الانتباه */
+#XfceNotifyWindow.critical {
+  border-color: #E0A03A;
+  box-shadow: inset 3px 0 0 0 #E0A03A;
+}
+
+#XfceNotifyWindow button {
+  background-color: #1E2126;
+  background-image: none;
+  border: 1px solid #2D3035;
+  border-radius: 5px;
+  color: #E8E8E6;
+  padding: 3px 10px;
+}
+#XfceNotifyWindow button:hover { background-color: #2D3035; }
+#XfceNotifyWindow #close-button {
+  background: none;
+  border: none;
+  color: #8B9098;
+}
+#XfceNotifyWindow #close-button:hover { color: #E8E8E6; }
+#XfceNotifyWindow progressbar trough {
+  background-color: #0B0D10;
+  border: none;
+  min-height: 4px;
+}
+#XfceNotifyWindow progressbar progress {
+  background-color: #E0A03A;
+  min-height: 4px;
+}
