@@ -225,7 +225,7 @@ function conky_clock()
         { 'NETWORK', net and q('${upspeed ' .. net .. '}') or 'OFFLINE', net and q('${downspeed ' .. net .. '}') },
         { 'THERMAL', temp(CPU_T) .. '  CPU     ' .. temp(GPU_T) .. '  GPU' },
         { 'UPTIME',  q('${uptime_short}') },
-        { 'UPDATES', q('${execi 1800 checkupdates 2>/dev/null | wc -l}') },
+        { 'UPDATES', q('${texeci 1800 checkupdates 2>/dev/null | wc -l}') },
     }
     y = y + 30
     for _, r in ipairs(stat) do
